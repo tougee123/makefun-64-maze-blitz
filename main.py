@@ -36,6 +36,7 @@ def solve_maze(rows, R, C):
     fb = [goal]
     la = lb = 0
     best = -1
+    g = grid
     while fa and fb:
         if best >= 0 and la + lb >= best:
             break
@@ -45,7 +46,7 @@ def solve_maze(rows, R, C):
             ap = nxt.append
             for cell in fa:
                 for nb in (cell - 1, cell + 1, cell - W, cell + W):
-                    if grid[nb] != WALL and da[nb] < 0:
+                    if g[nb] != WALL and da[nb] < 0:
                         other = db[nb]
                         if other >= 0:
                             total = la + other
@@ -60,7 +61,7 @@ def solve_maze(rows, R, C):
             ap = nxt.append
             for cell in fb:
                 for nb in (cell - 1, cell + 1, cell - W, cell + W):
-                    if grid[nb] != WALL and db[nb] < 0:
+                    if g[nb] != WALL and db[nb] < 0:
                         other = da[nb]
                         if other >= 0:
                             total = lb + other
